@@ -1360,7 +1360,7 @@ function renderWuxingBadge(wx) {
     metal: 'wuxing-badge-metal',
     water: 'wuxing-badge-water'
   };
-  const cls = map[wx] || 'border-amber-500/30 text-amber-200 bg-amber-950/30';
+  const cls = map[wx] || 'border-amber-500/30 tone-gold bg-amber-500/15';
   return `<span class="text-xs px-2 py-0.5 rounded border font-ui ${cls}">${WUXING_NAMES[wx] || '無相'}</span>`;
 }
 
@@ -1379,22 +1379,23 @@ function renderTopBar() {
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
           <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-full flex items-center justify-center border border-amber-400/60 bg-amber-500/15 text-amber-300 font-bold text-sm">
+            ${portrait(p)}
+            <span class="w-8 h-8 rounded-full flex items-center justify-center border border-amber-400/60 bg-amber-500/15 tone-gold font-bold text-sm">
               ${WUXING_NAMES[sect.wuxing]}
             </span>
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-bold text-amber-200 text-base">${p.name}</span>
-                <span class="text-xs text-stone-300 font-ui">(${p.gender}・${race.name}・${sect.name})</span>
-                <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 font-ui">
+                <span class="font-bold tone-gold text-base">${p.name}</span>
+                <span class="text-xs tone-soft font-ui">(${p.gender}・${race.name}・${sect.name})</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 tone-gold border border-amber-400/40 font-ui">
                   ${realm.name}・${subRealm}
                 </span>
               </div>
               <div class="flex flex-wrap items-center gap-3 mt-1 text-xs font-ui">
-                <span class="text-rose-300">氣血 ${p.hp}/${stats.maxHp}</span>
-                <span class="text-sky-300">靈氣 ${p.spirit}/${stats.maxSpirit}</span>
-                <span class="text-emerald-300">修為 ${p.exp}/${expNeed}</span>
-                <span class="${overCap ? 'text-rose-400 font-bold' : 'text-stone-300'}">
+                <span class="tone-red">氣血 ${p.hp}/${stats.maxHp}</span>
+                <span class="tone-water">靈氣 ${p.spirit}/${stats.maxSpirit}</span>
+                <span class="tone-jade">修為 ${p.exp}/${expNeed}</span>
+                <span class="${overCap ? 'tone-red font-bold' : 'tone-soft'}">
                   行囊 ${p.bag.length}/${stats.totalBagCap}${overCap ? ' (超額!)' : ''}
                 </span>
               </div>
@@ -1403,19 +1404,19 @@ function renderTopBar() {
         </div>
 
         <div class="flex flex-wrap items-center gap-2 text-xs font-ui">
-          <span class="px-2.5 py-1 rounded bg-stone-900/90 border border-amber-500/30 text-amber-300">
+          <span class="px-2.5 py-1 rounded ink-surface bg-stone-900/90 border border-amber-500/30 tone-gold">
             金幣 ${p.gold}
           </span>
-          <span class="px-2.5 py-1 rounded bg-stone-900/90 border border-sky-500/30 text-sky-300">
+          <span class="px-2.5 py-1 rounded ink-surface bg-stone-900/90 border border-sky-500/30 tone-water">
             靈石 ${p.spiritStone}
           </span>
-          <span class="px-2.5 py-1 rounded bg-stone-900/90 border border-emerald-500/30 text-emerald-300">
+          <span class="px-2.5 py-1 rounded ink-surface bg-stone-900/90 border border-emerald-500/30 tone-jade">
             探索 ${p.dailyExploreTotal}/10
           </span>
-          <span class="px-2.5 py-1 rounded bg-stone-900/90 border border-purple-500/30 text-purple-300">
+          <span class="px-2.5 py-1 rounded ink-surface bg-stone-900/90 border border-purple-500/30 tone-violet">
             副本 ${p.dailyDungeonCount}/7
           </span>
-          <button id="btnToggleWarehouse" class="ink-btn px-2.5 py-1 text-xs ${gameState.warehouseOpen ? 'border-amber-300 text-amber-200' : ''}">
+          <button id="btnToggleWarehouse" class="ink-btn px-2.5 py-1 text-xs ${gameState.warehouseOpen ? 'border-amber-300 tone-gold' : ''}">
             倉庫${(gameState.runState || gameState.combatState) ? ' (禁用)' : ''}
           </button>
           <button id="btnOpenSlots" class="ink-btn px-2.5 py-1 text-xs">存檔</button>
@@ -1431,17 +1432,17 @@ function renderCreationScreen() {
   return `
     <main class="creation-screen flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
       <div class="text-center space-y-2">
-        <p class="text-xs tracking-[0.35em] text-[#815519] uppercase font-ui">WUXING IMMORTAL CHRONICLE</p>
-        <h1 class="text-3xl sm:text-4xl font-black text-[#784909] tracking-wider">五行修仙：入夢初行</h1>
-        <p class="text-sm text-[#504b44]">擇命格、定種族、入五行門派，攜初行本命鐲踏入水墨仙途</p>
+        <p class="text-xs tracking-[0.35em] tone-gold uppercase font-ui">WUXING IMMORTAL CHRONICLE</p>
+        <h1 class="text-3xl sm:text-4xl font-black tone-gold tracking-wider">五行修仙：入夢初行</h1>
+        <p class="text-sm tone-soft">擇命格、定種族、入五行門派，攜初行本命鐲踏入水墨仙途</p>
       </div>
 
       <div class="ink-panel p-5 space-y-5">
-        <h2 class="text-lg font-bold text-[#845310] border-b border-amber-500/25 pb-2">壹、 姓名與性別</h2>
+        <h2 class="text-lg font-bold tone-gold border-b border-amber-500/25 pb-2">壹、 姓名與性別</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="sm:col-span-2 flex gap-2">
             <input id="inpCharName" type="text" maxlength="12" value="${cr.name}" placeholder="輸入道號或本名（可留白由系統生成）"
-              class="flex-1 bg-stone-950/80 border border-amber-500/35 rounded-lg px-3 py-2 text-sm text-stone-100 focus:outline-none focus:border-amber-300" />
+              class="flex-1 ink-surface bg-stone-950/80 border border-amber-500/35 rounded-lg px-3 py-2 text-sm tone-ink focus:outline-none focus:border-amber-300" />
             <button id="btnRandomName" class="ink-btn px-3 py-2 text-xs whitespace-nowrap">隨機道號</button>
           </div>
           <div class="flex gap-2">
@@ -1453,7 +1454,7 @@ function renderCreationScreen() {
 
       <div class="ink-panel p-5 space-y-4">
         <div class="flex items-center justify-between flex-wrap gap-2 border-b border-amber-500/25 pb-2">
-          <h2 class="text-lg font-bold text-[#845310]">貳、 開局天賦（抽 5 選 2・剩餘刷新 ${cr.rerollsLeft} 次）</h2>
+          <h2 class="text-lg font-bold tone-gold">貳、 開局天賦（抽 5 選 2・剩餘刷新 ${cr.rerollsLeft} 次）</h2>
           <button id="btnRerollTalents" class="ink-btn px-3 py-1.5 text-xs" ${cr.rerollsLeft <= 0 ? 'disabled' : ''}>
             刷新天賦（剩 ${cr.rerollsLeft} 次）
           </button>
@@ -1465,10 +1466,10 @@ function renderCreationScreen() {
               <button aria-pressed="${picked}" data-talent="${t.id}" class="btn-talent text-left p-3 rounded-lg border transition ${
                 picked
                   ? 'border-amber-300 bg-amber-500/20 shadow-md'
-                  : 'border-stone-700/80 bg-stone-900/70 hover:border-amber-500/50'
+                  : 'border-stone-700/80 ink-surface bg-stone-900/70'
               }">
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[11px] px-1.5 py-0.5 rounded bg-stone-800 text-amber-300 font-ui">${t.cat}</span>
+                  <span class="text-[11px] px-1.5 py-0.5 rounded ink-surface bg-stone-800 tone-gold font-ui">${t.cat}</span>
                   <span class="text-xs font-bold talent-action">${picked ? '已選' : '選取'}</span>
                 </div>
                 <div class="font-bold text-sm talent-name mb-1">${t.name}</div>
@@ -1480,7 +1481,7 @@ function renderCreationScreen() {
       </div>
 
       <div class="ink-panel p-5 space-y-4">
-        <h2 class="text-lg font-bold text-[#845310] border-b border-amber-500/25 pb-2">參、 種族與靈脈根骨（12 種族分支）</h2>
+        <h2 class="text-lg font-bold tone-gold border-b border-amber-500/25 pb-2">參、 種族與靈脈根骨（12 種族分支）</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           ${RACES.map(r => {
             const active = cr.raceId === r.id;
@@ -1488,11 +1489,12 @@ function renderCreationScreen() {
               <button data-race="${r.id}" class="btn-race text-left p-3 rounded-lg border transition ${
                 active ? 'tab-active' : 'ink-card'
               }">
+                ${portrait({raceId:r.id,gender:cr.gender})}
                 <div class="flex items-center justify-between mb-1">
-                  <span class="font-bold text-sm text-[#302b24]">${r.name}</span>
+                  <span class="font-bold text-sm tone-ink">${r.name}</span>
                   ${renderWuxingBadge(r.wuxing)}
                 </div>
-                <p class="text-xs text-[#504b44] leading-relaxed">${r.desc}</p>
+                <p class="text-xs tone-soft leading-relaxed">${r.desc}</p>
               </button>
             `;
           }).join('')}
@@ -1500,7 +1502,7 @@ function renderCreationScreen() {
       </div>
 
       <div class="ink-panel p-5 space-y-4">
-        <h2 class="text-lg font-bold text-[#845310] border-b border-amber-500/25 pb-2">肆、 五行五大門派（贈送初行本命鐲與入夢初行 7 件套）</h2>
+        <h2 class="text-lg font-bold tone-gold border-b border-amber-500/25 pb-2">肆、 五行五大門派（贈送初行本命鐲與入夢初行 7 件套）</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           ${Object.values(SECTS).map(s => {
             const active = cr.sectId === s.id;
@@ -1508,12 +1510,13 @@ function renderCreationScreen() {
               <button data-sect="${s.id}" class="btn-sect text-left p-3.5 rounded-lg border transition ${
                 active ? 'tab-active' : 'ink-card'
               }">
+                ${bangle(s.wuxing)}
                 <div class="flex items-center justify-between mb-1">
-                  <span class="font-bold text-base text-[#714608]">${s.name}</span>
+                  <span class="font-bold text-base tone-gold">${s.name}</span>
                   ${renderWuxingBadge(s.wuxing)}
                 </div>
-                <div class="text-xs text-[#805216] mb-1 font-ui">專精：${s.specialty}</div>
-                <p class="text-xs text-[#504b44] leading-relaxed">${s.desc}</p>
+                <div class="text-xs tone-gold mb-1 font-ui">專精：${s.specialty}</div>
+                <p class="text-xs tone-soft leading-relaxed">${s.desc}</p>
               </button>
             `;
           }).join('')}
@@ -1540,8 +1543,8 @@ function renderWarehousePanel() {
     <section class="ink-panel p-4 mb-4 border-amber-400/50">
       <div class="flex items-center justify-between flex-wrap gap-2 border-b border-amber-500/25 pb-2 mb-3">
         <div>
-          <h3 class="font-bold text-amber-300 text-base">主畫面倉庫（行囊 ${p.bag.length}/${stats.totalBagCap}・倉庫 ${p.warehouse.length} 組）</h3>
-          <p class="text-xs text-stone-400">
+          <h3 class="font-bold tone-gold text-base">主畫面倉庫（行囊 ${p.bag.length}/${stats.totalBagCap}・倉庫 ${p.warehouse.length} 組）</h3>
+          <p class="text-xs tone-soft">
             ${disabled ? '⚠️ 目前正在探索或副本戰鬥中，倉庫已禁用，僅可捨棄多餘物品或返回主畫面。' : '主畫面可用：可將超額行囊物品存入倉庫，或取出物資。'}
           </p>
         </div>
@@ -1549,17 +1552,17 @@ function renderWarehousePanel() {
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-stone-950/60 p-3 rounded-lg border border-stone-800">
-          <div class="text-xs font-bold text-amber-200 mb-2">隨身行囊（超額需存入倉庫或捨棄）</div>
+        <div class="ink-surface bg-stone-950/70 p-3 rounded-lg border border-stone-800">
+          <div class="text-xs font-bold tone-gold mb-2">隨身行囊（超額需存入倉庫或捨棄）</div>
           <div class="space-y-1.5 max-h-52 overflow-y-auto pr-1">
-            ${p.bag.length === 0 ? '<div class="text-xs text-stone-500">行囊空空如也</div>' : p.bag.map((it, idx) => {
+            ${p.bag.length === 0 ? '<div class="text-xs tone-soft">行囊空空如也</div>' : p.bag.map((it, idx) => {
               const name = it.kind === 'mat' ? MATERIALS[it.itemId]?.name : it.kind === 'cons' ? CONSUMABLES[it.itemId]?.name : EQUIPMENTS[it.itemId]?.name;
               return `
-                <div class="flex items-center justify-between text-xs bg-stone-900/90 px-2.5 py-1.5 rounded border border-stone-800">
-                  <span class="text-stone-200">${name || it.itemId} <span class="text-amber-300 font-ui">×${it.count || 1}</span></span>
+                <div class="flex items-center justify-between text-xs ink-surface bg-stone-900/90 px-2.5 py-1.5 rounded border border-stone-800">
+                  <span class="tone-ink">${name || it.itemId} <span class="tone-gold font-ui">×${it.count || 1}</span></span>
                   <div class="flex gap-1.5 font-ui">
-                    <button data-bag-to-wh="${idx}" class="btn-bag-to-wh px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-500/40" ${disabled ? 'disabled' : ''}>入庫</button>
-                    <button data-discard-bag="${idx}" class="btn-discard-bag px-2 py-0.5 rounded bg-rose-950/60 text-rose-300 border border-rose-700/50">捨棄</button>
+                    <button data-bag-to-wh="${idx}" class="btn-bag-to-wh px-2 py-0.5 rounded bg-amber-500/20 tone-gold border border-amber-500/40" ${disabled ? 'disabled' : ''}>入庫</button>
+                    <button data-discard-bag="${idx}" class="btn-discard-bag px-2 py-0.5 rounded ink-surface bg-rose-950/60 tone-red border border-rose-700/50">捨棄</button>
                   </div>
                 </div>
               `;
@@ -1567,15 +1570,15 @@ function renderWarehousePanel() {
           </div>
         </div>
 
-        <div class="bg-stone-950/60 p-3 rounded-lg border border-stone-800">
-          <div class="text-xs font-bold text-sky-200 mb-2">主畫面倉庫</div>
+        <div class="ink-surface bg-stone-950/70 p-3 rounded-lg border border-stone-800">
+          <div class="text-xs font-bold tone-water mb-2">主畫面倉庫</div>
           <div class="space-y-1.5 max-h-52 overflow-y-auto pr-1">
-            ${p.warehouse.length === 0 ? '<div class="text-xs text-stone-500">倉庫尚無物品</div>' : p.warehouse.map((it, idx) => {
+            ${p.warehouse.length === 0 ? '<div class="text-xs tone-soft">倉庫尚無物品</div>' : p.warehouse.map((it, idx) => {
               const name = it.kind === 'mat' ? MATERIALS[it.itemId]?.name : it.kind === 'cons' ? CONSUMABLES[it.itemId]?.name : EQUIPMENTS[it.itemId]?.name;
               return `
-                <div class="flex items-center justify-between text-xs bg-stone-900/90 px-2.5 py-1.5 rounded border border-stone-800">
-                  <span class="text-stone-200">${name || it.itemId} <span class="text-sky-300 font-ui">×${it.count || 1}</span></span>
-                  <button data-wh-to-bag="${idx}" class="btn-wh-to-bag px-2 py-0.5 rounded bg-sky-500/20 text-sky-200 border border-sky-500/40 font-ui" ${disabled ? 'disabled' : ''}>取出</button>
+                <div class="flex items-center justify-between text-xs ink-surface bg-stone-900/90 px-2.5 py-1.5 rounded border border-stone-800">
+                  <span class="tone-ink">${name || it.itemId} <span class="tone-water font-ui">×${it.count || 1}</span></span>
+                  <button data-wh-to-bag="${idx}" class="btn-wh-to-bag px-2 py-0.5 rounded bg-sky-500/20 tone-water border border-sky-500/40 font-ui" ${disabled ? 'disabled' : ''}>取出</button>
                 </div>
               `;
             }).join('')}
@@ -1596,18 +1599,19 @@ function renderMapTab() {
         const rMap = MAPS.find(m => m.id === gameState.runState.mapId);
         const rDg = rMap?.dungeons.find(d => d.id === gameState.runState.dungeonId);
         return `
-          <div class="ink-panel p-4 border-amber-400/60 bg-amber-950/15 space-y-3">
+          <div class="ink-panel p-4 border-amber-400/60 run-panel space-y-3">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <div>
-                <span class="text-xs px-2 py-0.5 rounded bg-amber-500/25 text-amber-200 font-ui">秘境探索中</span>
-                <h3 class="text-lg font-bold text-amber-200 mt-1">${rMap?.name}・${rDg?.name}（第 ${gameState.runState.step}/${gameState.runState.maxSteps} 步）</h3>
-                <p class="text-xs text-stone-300 font-ui">本趟消耗品已用 ${gameState.runState.consUsed}/2 次・${gameState.runState.isRepeat ? '重複挑戰' : '首次通關挑戰'}</p>
+                ${dungeonSeal(rDg?.id,rMap?.id)}
+                <span class="text-xs px-2 py-0.5 rounded bg-amber-500/25 tone-gold font-ui">秘境探索中</span>
+                <h3 class="text-lg font-bold tone-gold mt-1">${rMap?.name}・${rDg?.name}（第 ${gameState.runState.step}/${gameState.runState.maxSteps} 步）</h3>
+                <p class="text-xs tone-soft font-ui">本趟消耗品已用 ${gameState.runState.consUsed}/2 次・${gameState.runState.isRepeat ? '重複挑戰' : '首次通關挑戰'}</p>
               </div>
               <button id="btnAdvanceStep" class="gold-btn px-4 py-2 text-sm">
                 ${gameState.runState.step >= gameState.runState.maxSteps ? '迎戰秘境 BOSS' : '向前推進一步'}
               </button>
             </div>
-            <div class="bg-stone-950/75 rounded-lg p-2.5 text-xs text-stone-300 space-y-1 max-h-32 overflow-y-auto font-ui">
+            <div class="ink-surface bg-stone-950/75 rounded-lg p-2.5 text-xs tone-soft space-y-1 max-h-32 overflow-y-auto font-ui">
               ${gameState.runState.logs.slice(-6).map(l => `<div>• ${l}</div>`).join('')}
             </div>
           </div>
@@ -1617,13 +1621,13 @@ function renderMapTab() {
       <div class="ink-panel p-4 space-y-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <div>
-            <h2 class="text-lg font-bold text-amber-300">二十一張地形輿圖（每日單圖上限 3 次・全天上限 10 次）</h2>
-            <p class="text-xs text-stone-400">五行剋制：金剋木、木剋土、土剋水、水剋火、火剋金｜相生共鳴：金生水、水生木、木生火、火生土、土生金</p>
+            <h2 class="text-lg font-bold tone-gold">二十一張地形輿圖（每日單圖上限 3 次・全天上限 10 次）</h2>
+            <p class="text-xs tone-soft">五行剋制：金剋木、木剋土、土剋水、水剋火、火剋金｜相生共鳴：金生水、水生木、木生火、火生土、土生金</p>
           </div>
-          <span class="text-xs font-ui text-emerald-300">今日探索 ${p.dailyExploreTotal}/10 ・ 副本 ${p.dailyDungeonCount}/7</span>
+          <span class="text-xs font-ui tone-jade">今日探索 ${p.dailyExploreTotal}/10 ・ 副本 ${p.dailyDungeonCount}/7</span>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 max-h-72 overflow-y-auto pr-1">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 max-h-[26rem] overflow-y-auto pr-1">
           ${MAPS.map(m => {
             const used = p.dailyExploreByMap[m.id] || 0;
             const sel = m.id === curMap.id;
@@ -1631,13 +1635,14 @@ function renderMapTab() {
               <button data-select-map="${m.id}" class="btn-select-map text-left p-2.5 rounded-lg border transition ${
                 sel ? 'tab-active' : 'ink-card'
               }">
+                ${artwork(ART.landscapes[m.id],'map-tile')}
                 <div class="flex items-center justify-between gap-1">
-                  <span class="font-bold text-xs sm:text-sm text-stone-100 truncate">${m.name}</span>
+                  <span class="font-bold text-xs sm:text-sm tone-ink truncate">${m.name}</span>
                   ${renderWuxingBadge(m.wuxing)}
                 </div>
-                <div class="flex items-center justify-between mt-1.5 text-[11px] font-ui text-stone-400">
+                <div class="flex items-center justify-between mt-1.5 text-[11px] font-ui tone-soft">
                   <span>${m.category}・${m.tier}階</span>
-                  <span class="${used >= 3 ? 'text-rose-400' : 'text-emerald-300'}">今日 ${used}/3</span>
+                  <span class="${used >= 3 ? 'tone-red' : 'tone-jade'}">今日 ${used}/3</span>
                 </div>
               </button>
             `;
@@ -1649,12 +1654,12 @@ function renderMapTab() {
         <div class="flex flex-wrap items-start justify-between gap-3 border-b border-amber-500/20 pb-3">
           <div>
             <div class="flex items-center gap-2">
-              <h3 class="text-xl font-bold text-amber-200">${curMap.name}</h3>
+              <h3 class="text-xl font-bold tone-gold">${curMap.name}</h3>
               ${renderWuxingBadge(curMap.wuxing)}
-              <span class="text-xs text-stone-400 font-ui">${curMap.category}・${curMap.tier}階</span>
+              <span class="text-xs tone-soft font-ui">${curMap.category}・${curMap.tier}階</span>
             </div>
-            <p class="text-xs text-stone-300 mt-1">${curMap.desc}</p>
-            <div class="text-xs text-stone-400 mt-1 font-ui">
+            <p class="text-xs tone-soft mt-1">${curMap.desc}</p>
+            <div class="text-xs tone-soft mt-1 font-ui">
               可採集素材：${curMap.exploreMats.map(id => MATERIALS[id]?.name).join('、')}
             </div>
           </div>
@@ -1665,33 +1670,34 @@ function renderMapTab() {
         </div>
 
         <div class="space-y-3">
-          <h4 class="font-bold text-amber-300 text-sm">地圖秘境副本（每日全副本上限 7 場・含連刷）</h4>
+          <h4 class="font-bold tone-gold text-sm">地圖秘境副本（每日全副本上限 7 場・含連刷）</h4>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             ${curMap.dungeons.map(dg => {
               const unlocked = isDungeonUnlocked(dg);
               const cleared = p.clearedDungeons.includes(dg.id);
               const eqDrop = EQUIPMENTS[dg.firstClear?.equip];
               return `
-                <div class="ink-card p-3.5 space-y-2 ${unlocked ? '' : 'opacity-65'}">
+                <div class="ink-card p-3.5 space-y-2 ${unlocked ? '' : 'is-locked'}">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="font-bold text-amber-200 text-sm">${dg.name}</span>
+                    ${dungeonSeal(dg.id,curMap.id)}
+                    <span class="font-bold tone-gold text-sm">${dg.name}</span>
                     <span class="text-xs px-2 py-0.5 rounded font-ui ${
-                      cleared ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/40'
-                      : unlocked ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40'
-                      : 'bg-stone-800 text-stone-400'
+                      cleared ? 'ink-surface bg-emerald-950/80 tone-jade border border-emerald-500/40'
+                      : unlocked ? 'bg-amber-500/20 tone-gold border border-amber-500/40'
+                      : 'ink-surface bg-stone-800 tone-soft'
                     }">
                       ${cleared ? '已通關' : unlocked ? '可挑戰' : '未解鎖'}
                     </span>
                   </div>
-                  <p class="text-xs text-stone-400 font-ui">機制：${dg.mech}</p>
-                  <p class="text-xs text-stone-300 font-ui">
+                  <p class="text-xs tone-soft font-ui">機制：${dg.mech}</p>
+                  <p class="text-xs tone-soft font-ui">
                     首領：${dg.boss.name}（HP ${dg.boss.hp} / 攻 ${dg.boss.atk} / 防 ${dg.boss.def}）
                   </p>
-                  <p class="text-xs text-amber-300/90 font-ui">
+                  <p class="text-xs tone-gold font-ui">
                     首通禮包：金幣 ${dg.firstClear.gold}、靈石 ${dg.firstClear.stone}、修為 ${dg.firstClear.exp}${eqDrop ? `、${eqDrop.name}` : ''}
                   </p>
                   ${!unlocked ? `
-                    <p class="text-xs text-rose-300 font-ui">
+                    <p class="text-xs tone-red font-ui">
                       解鎖條件：需達「${REALMS[dg.reqRealm || 0].name}」${dg.reqSecret ? `並通關前置秘境` : ''}
                     </p>
                   ` : `
@@ -1718,8 +1724,8 @@ function renderCombatTab() {
   if (!c) {
     return `
       <div class="ink-panel p-8 text-center space-y-3">
-        <h2 class="text-xl font-bold text-amber-300">目前無進行中的戰鬥</h2>
-        <p class="text-sm text-stone-400">前往「入夢地圖／秘境」探索或挑戰秘境，即可進入回合制對決。</p>
+        <h2 class="text-xl font-bold tone-gold">目前無進行中的戰鬥</h2>
+        <p class="text-sm tone-soft">前往「入夢地圖／秘境」探索或挑戰秘境，即可進入回合制對決。</p>
         <button id="btnGoMapFromCombat" class="gold-btn px-5 py-2 text-sm">前往地圖與秘境</button>
       </div>
     `;
@@ -1737,29 +1743,30 @@ function renderCombatTab() {
 
   return `
     <div class="space-y-4">
+      ${battleScene(c,p)}
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- 敵方狀態 -->
         <div data-fighter="enemy" class="ink-panel p-4 space-y-2 border-rose-500/35">
           <div class="flex items-center justify-between">
-            <span class="font-bold text-lg text-rose-200">${c.enemy.name}</span>
+            <span class="font-bold text-lg tone-red">${c.enemy.name}</span>
             ${renderWuxingBadge(c.enemy.wuxing)}
           </div>
-          <div class="text-xs text-stone-400 font-ui">
+          <div class="text-xs tone-soft font-ui">
             攻 ${c.enemy.atk} ・ 防 ${c.enemy.def} ${c.enemy.shield > 0 ? `・ 護盾 ${c.enemy.shield}` : ''} ${c.enemy.burnTurns > 0 ? `・ 灼燒 ${c.enemy.burnDmg}/回` : ''}
           </div>
           <div class="combat-hp">
             <div class="combat-hp-fill" style="width:${hpPct}%"></div>
           </div>
-          <div class="text-xs text-rose-300 font-ui">氣血 ${c.enemy.hp} / ${c.enemy.maxHp}（第 ${c.turn} 回合）</div>
+          <div class="text-xs tone-red font-ui">氣血 ${c.enemy.hp} / ${c.enemy.maxHp}（第 ${c.turn} 回合）</div>
         </div>
 
         <!-- 我方狀態 -->
         <div data-fighter="player" class="ink-panel p-4 space-y-2 border-amber-500/40">
           <div class="flex items-center justify-between">
-            <span class="font-bold text-lg text-amber-200">${p.name}</span>
-            <span class="text-xs text-amber-300 font-ui">${matchup.label}（共鳴 +${Math.round(stats.wuxingResonance * 100)}%）</span>
+            <span class="font-bold text-lg tone-gold">${p.name}</span>
+            <span class="text-xs tone-gold font-ui">${matchup.label}（共鳴 +${Math.round(stats.wuxingResonance * 100)}%）</span>
           </div>
-          <div class="text-xs text-stone-400 font-ui">
+          <div class="text-xs tone-soft font-ui">
             攻 ${stats.atk} ・ 防 ${stats.def} ・ 身法 ${stats.agi} ${c.playerShield > 0 ? `・ 護盾 ${c.playerShield}` : ''}
           </div>
           <div class="space-y-1">
@@ -1771,8 +1778,8 @@ function renderCombatTab() {
             </div>
           </div>
           <div class="flex justify-between text-xs font-ui">
-            <span class="text-emerald-300">氣血 ${p.hp}/${stats.maxHp}</span>
-            <span class="text-sky-300">靈氣 ${p.spirit}/${stats.maxSpirit}</span>
+            <span class="tone-jade">氣血 ${p.hp}/${stats.maxHp}</span>
+            <span class="tone-water">靈氣 ${p.spirit}/${stats.maxSpirit}</span>
           </div>
         </div>
       </div>
@@ -1782,11 +1789,11 @@ function renderCombatTab() {
         <div class="battle-menu">
           <button id="btnActBasic" class="gold-btn px-4 py-2 text-sm">1. 普攻（不耗靈）</button>
           <button id="btnActDefend" class="ink-btn px-4 py-2 text-sm">4. 防禦／調息（減傷＋回氣）</button>
-          <button id="btnActFlee" class="ink-btn px-4 py-2 text-sm text-amber-200">逃跑</button>
+          <button id="btnActFlee" class="ink-btn px-4 py-2 text-sm tone-gold">逃跑</button>
         </div>
 
         <div>
-          <div class="text-xs font-bold text-amber-300 mb-2 font-ui">2. 門派上場技能（已備戰 ${p.equippedSkills.length} 招）</div>
+          <div class="text-xs font-bold tone-gold mb-2 font-ui">2. 門派上場技能（已備戰 ${p.equippedSkills.length} 招）</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
             ${p.equippedSkills.map(skId => {
               const sk = sect.skills.find(s => s.id === skId);
@@ -1797,13 +1804,13 @@ function renderCombatTab() {
               return `
                 <button data-use-skill="${sk.id}" class="btn-use-skill ink-card p-3 text-left" ${canUse ? '' : 'disabled'}>
                   <div class="flex items-center justify-between">
-                    <span class="font-bold text-sm text-amber-200">${sk.name}</span>
+                    <span class="font-bold text-sm tone-gold">${sk.name}</span>
                     ${renderWuxingBadge(sk.wuxing)}
                   </div>
-                  <div class="text-xs text-sky-300 mt-1 font-ui">
+                  <div class="text-xs tone-water mt-1 font-ui">
                     耗靈 ${cost} ・ 冷卻 ${sk.cd}回 ${cd > 0 ? `(剩 ${cd}回)` : ''}
                   </div>
-                  <p class="text-xs text-stone-400 mt-1">${sk.desc}</p>
+                  <p class="text-xs tone-soft mt-1">${sk.desc}</p>
                 </button>
               `;
             }).join('')}
@@ -1811,19 +1818,19 @@ function renderCombatTab() {
         </div>
 
         <div>
-          <div class="text-xs font-bold text-sky-300 mb-2 font-ui">
+          <div class="text-xs font-bold tone-water mb-2 font-ui">
             5. 使用消耗品（丹藥／符籙／陣法・本趟剩餘 ${runConsLeft}/2 次）
           </div>
           <div class="flex flex-wrap gap-2">
-            ${consInBag.length === 0 ? '<span class="text-xs text-stone-500">行囊中無可用消耗品</span>' : consInBag.map(it => {
+            ${consInBag.length === 0 ? '<span class="text-xs tone-soft">行囊中無可用消耗品</span>' : consInBag.map(it => {
               const item = CONSUMABLES[it.itemId];
               if (!item) return '';
               const cd = c.consCooldowns[it.itemId] || 0;
               const disabled = cd > 0 || (gameState.runState && gameState.runState.consUsed >= 2) || p.spirit < (item.spiritCost || 0);
               return `
                 <button data-use-cons="${it.itemId}" class="btn-use-cons ink-btn px-3 py-2 text-xs text-left" ${disabled ? 'disabled' : ''}>
-                  <div class="font-bold text-amber-200">${item.name} ×${it.count}</div>
-                  <div class="text-[11px] text-stone-400 font-ui">耗靈 ${item.spiritCost || 0}・冷卻 ${item.cd}回${cd > 0 ? `(剩${cd})` : ''}</div>
+                  <div class="font-bold tone-gold">${item.name} ×${it.count}</div>
+                  <div class="text-[11px] tone-soft font-ui">耗靈 ${item.spiritCost || 0}・冷卻 ${item.cd}回${cd > 0 ? `(剩${cd})` : ''}</div>
                 </button>
               `;
             }).join('')}
@@ -1832,8 +1839,8 @@ function renderCombatTab() {
       </div>
 
       <div class="ink-panel p-4">
-        <div class="text-xs font-bold text-amber-300 mb-2 font-ui">戰況卷軸</div>
-        <div class="space-y-1 text-xs text-stone-300 max-h-44 overflow-y-auto font-ui">
+        <div class="text-xs font-bold tone-gold mb-2 font-ui">戰況卷軸</div>
+        <div class="space-y-1 text-xs tone-soft max-h-44 overflow-y-auto font-ui">
           ${c.logs.slice().reverse().map(line => `<div class="py-0.5 border-b border-stone-800/60">${line}</div>`).join('')}
         </div>
       </div>
@@ -1863,10 +1870,11 @@ function renderEquipTab() {
     <div class="space-y-5">
       <!-- 本命鐲升階卡片 -->
       <div class="ink-panel p-4 flex flex-wrap items-center justify-between gap-3 border-amber-400/50">
+        ${bangle(SECTS[p.sectId].wuxing)}
         <div>
-          <div class="text-xs text-amber-400 font-ui">右一本命鐲（鎖定不可摘・最高 10 階）</div>
-          <h3 class="text-lg font-bold text-amber-200">初行本命鐲（第 ${bTier} / 10 階）</h3>
-          <p class="text-xs text-stone-300 font-ui">
+          <div class="text-xs tone-gold font-ui">右一本命鐲（鎖定不可摘・最高 10 階）</div>
+          <h3 class="text-lg font-bold tone-gold">初行本命鐲（第 ${bTier} / 10 階）</h3>
+          <p class="text-xs tone-soft font-ui">
             當前全五行共鳴 +${Math.round(stats.wuxingResonance * 100)}%（含相生共鳴 ${stats.shengPairs} 組）・靈氣上限 ${stats.maxSpirit}・每回回氣 +${stats.spiritRegen}
           </p>
         </div>
@@ -1884,17 +1892,18 @@ function renderEquipTab() {
             <div class="ink-card p-3.5 flex flex-col justify-between space-y-2.5">
               <div>
                 <div class="flex items-center justify-between">
-                  <span class="text-xs text-amber-400 font-ui">${label}</span>
-                  ${item ? renderWuxingBadge(item.wuxing) : '<span class="text-xs text-stone-500">空位</span>'}
+                  ${slotKey==='bangle_main'?bangle(SECTS[p.sectId].wuxing):''}
+                  <span class="text-xs tone-gold font-ui">${label}</span>
+                  ${item ? renderWuxingBadge(item.wuxing) : '<span class="text-xs tone-soft">空位</span>'}
                 </div>
                 ${item ? `
-                  <div class="font-bold text-sm text-stone-100 mt-1">
-                    ${item.name} ${inst.enhance > 0 ? `<span class="text-amber-300 font-ui">+${inst.enhance}</span>` : ''}
+                  <div class="font-bold text-sm tone-ink mt-1">
+                    ${item.name} ${inst.enhance > 0 ? `<span class="tone-gold font-ui">+${inst.enhance}</span>` : ''}
                   </div>
-                  <p class="text-xs text-stone-400 mt-1">${item.desc}</p>
-                  ${inst.affix ? `<div class="text-xs text-emerald-300 mt-1 font-ui">副詞綴：${inst.affix.label}</div>` : ''}
-                  <div class="text-[11px] text-stone-400 mt-1 font-ui">耐久 ${inst.dura ?? 100}/${inst.maxDura ?? 100}</div>
-                ` : `<div class="text-xs text-stone-500 mt-2">尚未穿戴裝備</div>`}
+                  <p class="text-xs tone-soft mt-1">${item.desc}</p>
+                  ${inst.affix ? `<div class="text-xs tone-jade mt-1 font-ui">副詞綴：${inst.affix.label}</div>` : ''}
+                  <div class="text-[11px] tone-soft mt-1 font-ui">耐久 ${inst.dura ?? 100}/${inst.maxDura ?? 100}</div>
+                ` : `<div class="text-xs tone-soft mt-2">尚未穿戴裝備</div>`}
               </div>
 
               ${item ? `
@@ -1903,8 +1912,8 @@ function renderEquipTab() {
                     強化(${45 + (inst.enhance || 0) * 35}金)
                   </button>
                   <button data-affix-slot="${slotKey}" class="btn-affix-slot ink-btn px-2 py-1">洗詞綴(60金)</button>
-                  ${(inst.dura ?? 100) < 100 ? `<button data-rep-slot="${slotKey}" class="btn-rep-slot ink-btn px-2 py-1 text-sky-300">修復(20金)</button>` : ''}
-                  ${slotKey !== 'bangle_main' ? `<button data-unequip-slot="${slotKey}" class="btn-unequip-slot ink-btn px-2 py-1 text-rose-300">卸下</button>` : ''}
+                  ${(inst.dura ?? 100) < 100 ? `<button data-rep-slot="${slotKey}" class="btn-rep-slot ink-btn px-2 py-1 tone-water">修復(20金)</button>` : ''}
+                  ${slotKey !== 'bangle_main' ? `<button data-unequip-slot="${slotKey}" class="btn-unequip-slot ink-btn px-2 py-1 tone-red">卸下</button>` : ''}
                 </div>
               ` : ''}
             </div>
@@ -1914,10 +1923,10 @@ function renderEquipTab() {
 
       <!-- 行囊中的裝備 -->
       <div class="ink-panel p-4 space-y-2">
-        <h4 class="font-bold text-amber-300 text-sm">行囊內可穿戴裝備</h4>
+        <h4 class="font-bold tone-gold text-sm">行囊內可穿戴裝備</h4>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
           ${p.bag.filter(it => it.kind === 'equip').length === 0
-            ? '<div class="text-xs text-stone-500">行囊中暫無備用裝備</div>'
+            ? '<div class="text-xs tone-soft">行囊中暫無備用裝備</div>'
             : p.bag.map((it, idx) => {
               if (it.kind !== 'equip') return '';
               const eq = EQUIPMENTS[it.itemId];
@@ -1925,8 +1934,8 @@ function renderEquipTab() {
               return `
                 <div class="ink-card p-3 flex items-center justify-between gap-2">
                   <div>
-                    <div class="font-bold text-xs text-stone-100">${eq.name} ${it.enhance > 0 ? `+${it.enhance}` : ''}</div>
-                    <div class="text-[11px] text-stone-400">${eq.desc}</div>
+                    <div class="font-bold text-xs tone-ink">${eq.name} ${it.enhance > 0 ? `+${it.enhance}` : ''}</div>
+                    <div class="text-[11px] tone-soft">${eq.desc}</div>
                   </div>
                   <button data-equip-idx="${idx}" class="btn-equip-idx gold-btn px-3 py-1.5 text-xs whitespace-nowrap">穿戴</button>
                 </div>
@@ -1947,8 +1956,8 @@ function renderWorkshopTab() {
     <div class="space-y-5">
       <div class="ink-panel p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-bold text-amber-300">百藝工坊（本門專精：${mySect.specialty}・已掌握 ${availableRecipes.length}/75 方子）</h2>
-          <p class="text-xs text-stone-400">可消耗材料與金幣煉製丹藥、陣法、符籙或打造裝備；亦可用 10 靈石碎屑 + 50 金幣聚靈合成 1 靈石。</p>
+          <h2 class="text-lg font-bold tone-gold">百藝工坊（本門專精：${mySect.specialty}・已掌握 ${availableRecipes.length}/75 方子）</h2>
+          <p class="text-xs tone-soft">可消耗材料與金幣煉製丹藥、陣法、符籙或打造裝備；亦可用 10 靈石碎屑 + 50 金幣聚靈合成 1 靈石。</p>
         </div>
         <button id="btnRefineShard" class="gold-btn px-4 py-2 text-xs">聚靈合石（10碎屑+50金 → 1靈石）</button>
       </div>
@@ -1964,13 +1973,13 @@ function renderWorkshopTab() {
             <div class="ink-card p-3.5 flex flex-col justify-between space-y-2.5">
               <div>
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-sm text-amber-200">${rc.name}</span>
+                  <span class="font-bold text-sm tone-gold">${rc.name}</span>
                   ${renderWuxingBadge(rc.sect)}
                 </div>
-                <div class="text-xs text-stone-400 mt-1 font-ui">
+                <div class="text-xs tone-soft mt-1 font-ui">
                   ${rc.tier}階・產出 ×${rc.count}・耗 ${rc.goldCost} 金幣
                 </div>
-                <div class="text-xs text-stone-300 mt-1 font-ui">素材：${matText}</div>
+                <div class="text-xs tone-soft mt-1 font-ui">素材：${matText}</div>
               </div>
               <button data-craft-rc="${rc.id}" class="btn-craft-rc gold-btn w-full py-1.5 text-xs">執行煉製／打造</button>
             </div>
@@ -1990,8 +1999,8 @@ function renderMarketTab() {
     <div class="space-y-5">
       <div class="ink-panel p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-bold text-amber-300">跨派交易行與仙市</h2>
-          <p class="text-xs text-stone-400">購得其他門派方子即可在百藝工坊煉製；亦可兌換靈石或出售行囊冗物。</p>
+          <h2 class="text-lg font-bold tone-gold">跨派交易行與仙市</h2>
+          <p class="text-xs tone-soft">購得其他門派方子即可在百藝工坊煉製；亦可兌換靈石或出售行囊冗物。</p>
         </div>
         <button id="btnExchangeStone" class="gold-btn px-4 py-2 text-xs" ${p.marketStoneBoughtToday >= 8 ? 'disabled' : ''}>
           金幣換靈石（250金 → 1靈石・今日 ${p.marketStoneBoughtToday}/8）
@@ -1999,7 +2008,7 @@ function renderMarketTab() {
       </div>
 
       <div class="ink-panel p-4 space-y-3">
-        <h3 class="font-bold text-amber-200 text-sm">跨門派方子貨架</h3>
+        <h3 class="font-bold tone-gold text-sm">跨門派方子貨架</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           ${otherRecipes.map(rc => {
             const owned = p.learnedRecipes.includes(rc.id);
@@ -2007,8 +2016,8 @@ function renderMarketTab() {
             return `
               <div class="ink-card p-3 flex items-center justify-between gap-2">
                 <div>
-                  <div class="font-bold text-xs text-stone-100">${rc.name} ${renderWuxingBadge(rc.sect)}</div>
-                  <div class="text-[11px] text-stone-400 font-ui">${rc.tier}階方子・售價 ${price} 金幣</div>
+                  <div class="font-bold text-xs tone-ink">${rc.name} ${renderWuxingBadge(rc.sect)}</div>
+                  <div class="text-[11px] tone-soft font-ui">${rc.tier}階方子・售價 ${price} 金幣</div>
                 </div>
                 <button data-buy-rc="${rc.id}" class="btn-buy-rc ${owned ? 'ink-btn' : 'gold-btn'} px-3 py-1.5 text-xs" ${owned ? 'disabled' : ''}>
                   ${owned ? '已習得' : '購入'}
@@ -2020,7 +2029,7 @@ function renderMarketTab() {
       </div>
 
       <div class="ink-panel p-4 space-y-3">
-        <h3 class="font-bold text-sky-200 text-sm">仙市消耗品補給</h3>
+        <h3 class="font-bold tone-water text-sm">仙市消耗品補給</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
           ${shopCons.map(cId => {
             const item = CONSUMABLES[cId];
@@ -2028,8 +2037,8 @@ function renderMarketTab() {
             return `
               <div class="ink-card p-3 flex items-center justify-between gap-2">
                 <div>
-                  <div class="font-bold text-xs text-stone-100">${item.name}</div>
-                  <div class="text-[11px] text-stone-400 font-ui">售價 ${item.price} 金幣</div>
+                  <div class="font-bold text-xs tone-ink">${item.name}</div>
+                  <div class="text-[11px] tone-soft font-ui">售價 ${item.price} 金幣</div>
                 </div>
                 <button data-buy-cons="${cId}" class="btn-buy-cons ink-btn px-3 py-1.5 text-xs">購買</button>
               </div>
@@ -2039,14 +2048,14 @@ function renderMarketTab() {
       </div>
 
       <div class="ink-panel p-4 space-y-2">
-        <h3 class="font-bold text-stone-200 text-sm">出售行囊物品換金幣</h3>
+        <h3 class="font-bold tone-ink text-sm">出售行囊物品換金幣</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-          ${p.bag.length === 0 ? '<div class="text-xs text-stone-500">無可出售物品</div>' : p.bag.map((it, idx) => {
+          ${p.bag.length === 0 ? '<div class="text-xs tone-soft">無可出售物品</div>' : p.bag.map((it, idx) => {
             const name = it.kind === 'mat' ? MATERIALS[it.itemId]?.name : it.kind === 'cons' ? CONSUMABLES[it.itemId]?.name : EQUIPMENTS[it.itemId]?.name;
             return `
-              <div class="flex items-center justify-between text-xs bg-stone-900/80 px-2.5 py-1.5 rounded border border-stone-800">
+              <div class="flex items-center justify-between text-xs ink-surface bg-stone-900/80 px-2.5 py-1.5 rounded border border-stone-800">
                 <span>${name || it.itemId} ×${it.count || 1}</span>
-                <button data-sell-idx="${idx}" class="btn-sell-idx ink-btn px-2 py-0.5 text-amber-300 font-ui">出售</button>
+                <button data-sell-idx="${idx}" class="btn-sell-idx ink-btn px-2 py-0.5 tone-gold font-ui">出售</button>
               </div>
             `;
           }).join('')}
@@ -2073,9 +2082,9 @@ function renderCultivateTab() {
       <div class="ink-panel p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div class="text-xs text-amber-400 font-ui">當前修為 ${p.exp} / ${expNeed} ${p.breakCooldownBattles > 0 ? `・ 突破冷卻剩 ${p.breakCooldownBattles} 戰` : ''}</div>
-            <h2 class="text-xl font-bold text-amber-200">${realm.name}・${subRealm}</h2>
-            <p class="text-xs text-stone-400 font-ui">
+            <div class="text-xs tone-gold font-ui">當前修為 ${p.exp} / ${expNeed} ${p.breakCooldownBattles > 0 ? `・ 突破冷卻剩 ${p.breakCooldownBattles} 戰` : ''}</div>
+            <h2 class="text-xl font-bold tone-gold">${realm.name}・${subRealm}</h2>
+            <p class="text-xs tone-soft font-ui">
               面板：氣血 ${stats.maxHp}・靈氣 ${stats.maxSpirit}・攻勢 ${stats.atk}・防禦 ${stats.def}・身法 ${stats.agi}・暴擊 ${Math.round(stats.critRate * 100)}%・穿透 ${Math.round(stats.penRate * 100)}%
             </p>
           </div>
@@ -2085,20 +2094,20 @@ function renderCultivateTab() {
               ${isMajor ? `渡劫破境（需${realm.breakCostStone}靈石）` : `小階突破（${40 + p.realmIdx * 45 + p.subRealmIdx * 20}金）`}
             </button>
             ${isMajor && p.realmIdx < REALMS.length - 1 ? `
-              <button id="btnBreakExtraStone" class="ink-btn px-3 py-2 text-xs text-sky-300">
+              <button id="btnBreakExtraStone" class="ink-btn px-3 py-2 text-xs tone-water">
                 添石破境（+${realm.breakCostStone + 2}靈石墊高機率）
               </button>
             ` : ''}
           </div>
         </div>
-        ${isMajor ? `<p class="text-xs text-amber-300/90 bg-stone-950/70 p-2.5 rounded border border-amber-500/25 font-ui">${realm.tribulation}</p>` : ''}
+        ${isMajor ? `<p class="text-xs tone-gold ink-surface bg-stone-950/70 p-2.5 rounded border border-amber-500/25 font-ui">${realm.tribulation}</p>` : ''}
       </div>
 
       <!-- 心法（主修 100% + 化靈境開啟輔修 60%） -->
       <div class="ink-panel p-5 space-y-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
-          <h3 class="text-lg font-bold text-amber-300">門派心法（主修 100%・輔修 ${subHeartOpen ? '已開 60%' : '化靈境解鎖'}）</h3>
-          <span class="text-xs text-stone-400 font-ui">
+          <h3 class="text-lg font-bold tone-gold">門派心法（主修 100%・輔修 ${subHeartOpen ? '已開 60%' : '化靈境解鎖'}）</h3>
+          <span class="text-xs tone-soft font-ui">
             主修：${sect.heartMethods.find(h => h.id === p.mainHeartMethod)?.name || '無'}
             ${subHeartOpen ? `・ 輔修：${sect.heartMethods.find(h => h.id === p.subHeartMethod)?.name || '未掛載'}` : ''}
           </span>
@@ -2113,12 +2122,12 @@ function renderCultivateTab() {
             const isSub = p.subHeartMethod === hm.id;
 
             return `
-              <div class="ink-card p-3.5 space-y-2 ${unlocked ? '' : 'opacity-60'}">
+              <div class="ink-card p-3.5 space-y-2 ${unlocked ? '' : 'is-locked'}">
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-sm text-amber-200">${hm.name}</span>
-                  <span class="text-xs text-sky-300 font-ui">${learned ? `${lv}/5重` : unlocked ? '可習得' : `${REALMS[hm.unlockRealm].name}解鎖`}</span>
+                  <span class="font-bold text-sm tone-gold">${hm.name}</span>
+                  <span class="text-xs tone-water font-ui">${learned ? `${lv}/5重` : unlocked ? '可習得' : `${REALMS[hm.unlockRealm].name}解鎖`}</span>
                 </div>
-                <p class="text-xs text-stone-400">${hm.desc}</p>
+                <p class="text-xs tone-soft">${hm.desc}</p>
                 <div class="flex flex-wrap gap-1.5 font-ui text-xs">
                   ${!learned ? `
                     <button data-learn-hm="${hm.id}" class="btn-learn-hm gold-btn px-2.5 py-1" ${unlocked ? '' : 'disabled'}>習得</button>
@@ -2139,8 +2148,8 @@ function renderCultivateTab() {
       <!-- 門派技能（15 招・備戰上限 4/5/6） -->
       <div class="ink-panel p-5 space-y-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
-          <h3 class="text-lg font-bold text-amber-300">門派技能（已備戰 ${p.equippedSkills.length}/${maxSkillSlots} 招）</h3>
-          <span class="text-xs text-stone-400 font-ui">已解鎖 ${p.unlockedSkills.length}/15 招</span>
+          <h3 class="text-lg font-bold tone-gold">門派技能（已備戰 ${p.equippedSkills.length}/${maxSkillSlots} 招）</h3>
+          <span class="text-xs tone-soft font-ui">已解鎖 ${p.unlockedSkills.length}/15 招</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -2151,13 +2160,13 @@ function renderCultivateTab() {
             const lv = Math.floor(p.skillLevels[sk.id] || 1);
 
             return `
-              <div class="ink-card p-3.5 space-y-2 ${unlocked ? '' : 'opacity-60'}">
+              <div class="ink-card p-3.5 space-y-2 ${unlocked ? '' : 'is-locked'}">
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-sm text-stone-100">${sk.name}</span>
-                  <span class="text-xs text-amber-300 font-ui">${learned ? `${lv}/5重` : unlocked ? '可習得' : `${REALMS[sk.unlockRealm].name}解鎖`}</span>
+                  <span class="font-bold text-sm tone-ink">${sk.name}</span>
+                  <span class="text-xs tone-gold font-ui">${learned ? `${lv}/5重` : unlocked ? '可習得' : `${REALMS[sk.unlockRealm].name}解鎖`}</span>
                 </div>
-                <div class="text-xs text-sky-300 font-ui">耗靈 ${sk.cost} ・ 冷卻 ${sk.cd}回</div>
-                <p class="text-xs text-stone-400">${sk.desc}</p>
+                <div class="text-xs tone-water font-ui">耗靈 ${sk.cost} ・ 冷卻 ${sk.cd}回</div>
+                <p class="text-xs tone-soft">${sk.desc}</p>
                 <div class="flex flex-wrap gap-1.5 font-ui text-xs">
                   ${!learned ? `
                     <button data-learn-sk="${sk.id}" class="btn-learn-sk gold-btn px-2.5 py-1" ${unlocked ? '' : 'disabled'}>習得(${50 + sk.unlockRealm * 65}金)</button>
@@ -2174,15 +2183,15 @@ function renderCultivateTab() {
 
       <!-- 天賦一覽 -->
       <div class="ink-panel p-4 space-y-2">
-        <h3 class="font-bold text-amber-300 text-sm">開局天賦</h3>
+        <h3 class="font-bold tone-gold text-sm">開局天賦</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           ${(p.talents || []).map(tid => {
             const t = TALENTS.find(x => x.id === tid);
             if (!t) return '';
             return `
               <div class="ink-card p-3">
-                <div class="font-bold text-sm text-amber-200">${t.name} <span class="text-xs text-stone-400 font-ui">[${t.cat}]</span></div>
-                <p class="text-xs text-stone-400 mt-1">${t.desc}</p>
+                <div class="font-bold text-sm tone-gold">${t.name} <span class="text-xs tone-soft font-ui">[${t.cat}]</span></div>
+                <p class="text-xs tone-soft mt-1">${t.desc}</p>
               </div>
             `;
           }).join('')}
@@ -2199,9 +2208,9 @@ function renderEventModal() {
   return `
     <div class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
       <div class="ink-panel max-w-lg w-full p-5 space-y-4 border-amber-400/60">
-        <div class="text-xs text-amber-400 font-ui">${modal.baseMsg || '探索奇遇'}</div>
-        <h3 class="text-xl font-bold text-amber-200">【${ev.name}】</h3>
-        <p class="text-sm text-stone-300 leading-relaxed">${ev.desc}</p>
+        <div class="text-xs tone-gold font-ui">${modal.baseMsg || '探索奇遇'}</div>
+        <h3 class="text-xl font-bold tone-gold">【${ev.name}】</h3>
+        <p class="text-sm tone-soft leading-relaxed">${ev.desc}</p>
         <div class="space-y-2">
           ${ev.choices.map((ch, idx) => `
             <button data-ev-choice="${idx}" class="btn-ev-choice gold-btn w-full py-2.5 px-4 text-sm text-left">
@@ -2222,7 +2231,7 @@ function renderSaveModals() {
       <div class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
         <div class="ink-panel max-w-lg w-full p-5 space-y-4 border-amber-400/60">
           <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-amber-300">手動存檔／讀檔槽</h3>
+            <h3 class="text-lg font-bold tone-gold">手動存檔／讀檔槽</h3>
             <button id="btnCloseSlots" class="ink-btn px-2.5 py-1 text-xs">關閉</button>
           </div>
           <div class="space-y-2.5">
@@ -2231,8 +2240,8 @@ function renderSaveModals() {
               return `
                 <div class="ink-card p-3 flex items-center justify-between gap-2">
                   <div>
-                    <div class="font-bold text-sm text-amber-200">存檔槽 ${idx + 1} ${s ? `・${s.name}（${s.realm}・${s.sect}）` : '・空槽'}</div>
-                    <div class="text-xs text-stone-400 font-ui">${s ? s.savedAt : '尚無紀錄'}</div>
+                    <div class="font-bold text-sm tone-gold">存檔槽 ${idx + 1} ${s ? `・${s.name}（${s.realm}・${s.sect}）` : '・空槽'}</div>
+                    <div class="text-xs tone-soft font-ui">${s ? s.savedAt : '尚無紀錄'}</div>
                   </div>
                   <div class="flex gap-1.5 font-ui text-xs">
                     <button data-save-slot="${idx}" class="btn-save-slot gold-btn px-2.5 py-1">存入</button>
@@ -2253,14 +2262,14 @@ function renderSaveModals() {
       <div class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
         <div class="ink-panel max-w-lg w-full p-5 space-y-3 border-amber-400/60">
           <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-amber-300">存檔碼匯出／匯入</h3>
+            <h3 class="text-lg font-bold tone-gold">存檔碼匯出／匯入</h3>
             <button id="btnCloseImport" class="ink-btn px-2.5 py-1 text-xs">關閉</button>
           </div>
-          <div class="text-xs text-stone-400 font-ui">目前存檔碼（可複製備份）：</div>
-          <textarea id="txtExportCode" readonly rows="3" class="w-full bg-stone-950 border border-stone-700 rounded p-2 text-xs text-stone-300 font-ui">${code}</textarea>
+          <div class="text-xs tone-soft font-ui">目前存檔碼（可複製備份）：</div>
+          <textarea id="txtExportCode" readonly rows="3" class="w-full ink-surface bg-stone-950 border border-stone-700 rounded p-2 text-xs tone-soft font-ui">${code}</textarea>
           <button id="btnCopyCode" class="ink-btn px-3 py-1.5 text-xs">複製存檔碼</button>
-          <div class="text-xs text-stone-400 font-ui pt-2">貼上存檔碼還原進度：</div>
-          <textarea id="txtImportCode" rows="3" placeholder="在此貼上存檔碼..." class="w-full bg-stone-950 border border-amber-500/35 rounded p-2 text-xs text-stone-100 font-ui"></textarea>
+          <div class="text-xs tone-soft font-ui pt-2">貼上存檔碼還原進度：</div>
+          <textarea id="txtImportCode" rows="3" placeholder="在此貼上存檔碼..." class="w-full ink-surface bg-stone-950 border border-amber-500/35 rounded p-2 text-xs tone-ink font-ui"></textarea>
           <button id="btnDoImportCode" class="gold-btn w-full py-2 text-xs">確認匯入存檔碼</button>
         </div>
       </div>
@@ -2280,6 +2289,7 @@ function updateHitFeedback(root) {
   if (lastCombatFrame?.combat === combat) {
     for (const side of ['player', 'enemy']) {
       if (frame[side] < lastCombatFrame[side]) {
+        root.querySelector('.duel')?.classList.add(side + '-hurt');
         root.querySelector('[data-fighter="' + side + '"]').classList.add('combat-hit');
       }
     }
@@ -2294,8 +2304,8 @@ function render() {
   const toastHtml = gameState.toast ? `
     <div class="fixed bottom-4 right-4 z-50 max-w-sm px-4 py-3 rounded-lg border shadow-xl text-xs sm:text-sm font-ui ${
       gameState.toast.type === 'error'
-        ? 'bg-rose-950/95 border-rose-400/60 text-rose-100'
-        : 'bg-stone-900/95 border-amber-400/60 text-amber-100'
+        ? 'ink-surface bg-rose-950/95 border-rose-400/60 tone-red'
+        : 'ink-surface bg-stone-900/95 border-amber-400/60 tone-gold'
     }">
       ${gameState.toast.msg}
     </div>
@@ -2556,11 +2566,14 @@ function bindPlayingEvents() {
     gameState.activeTab = 'map';
     render();
   });
-  document.getElementById('btnActBasic')?.addEventListener('click', playerActionBasicAttack);
-  document.getElementById('btnActDefend')?.addEventListener('click', playerActionDefend);
+  document.getElementById('btnActBasic')?.addEventListener('click', () => showAction(playerActionBasicAttack, {name:'普攻',mult:1,wuxing:'basic'}));
+  document.getElementById('btnActDefend')?.addEventListener('click', () => showAction(playerActionDefend, {name:'防禦調息',shield:true,wuxing:SECTS[gameState.player.sectId].wuxing}));
   document.getElementById('btnActFlee')?.addEventListener('click', playerActionFlee);
   document.querySelectorAll('.btn-use-skill').forEach(btn => {
-    btn.addEventListener('click', () => playerActionSkill(btn.dataset.useSkill));
+    btn.addEventListener('click', () => {
+      const skill = SECTS[gameState.player.sectId].skills.find(sk => sk.id === btn.dataset.useSkill);
+      if (skill) showAction(() => playerActionSkill(skill.id), skill);
+    });
   });
   document.querySelectorAll('.btn-use-cons').forEach(btn => {
     btn.addEventListener('click', () => playerActionUseConsumable(btn.dataset.useCons));

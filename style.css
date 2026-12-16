@@ -66,61 +66,100 @@ body {
   letter-spacing: 0.08em;
 }
 
-.btn-ink {
-  background: var(--ink-deep);
-  color: #F8F5EE;
-  border: 1px solid var(--ink-deep);
+/* 宣紙上的文字與功能色。深色區塊在局部切換同一套色階。 */
+:root {
+  --ui-ink: #292821;
+  --ui-soft: #504b44;
+  --ui-gold: #784909;
+  --ui-red: #962f35;
+  --ui-jade: #235d46;
+  --ui-water: #1b5677;
+  --ui-violet: #633c80;
+  --ui-edge: #946320;
+  --ui-hover: #805216;
+  --ui-shadow: 0 2px 7px #633e1829;
+}
+.ink-surface {
+  --ui-ink: #faf4e9;
+  --ui-soft: #e6ded0;
+  --ui-gold: #ffdf9e;
+  --ui-red: #ffc5c5;
+  --ui-jade: #a6efd0;
+  --ui-water: #bde6ff;
+  --ui-violet: #e8d4ff;
+  --ui-hover: #e0b267;
+  color: var(--ui-ink);
+}
+.tone-ink, .talent-name { color: var(--ui-ink); }
+.tone-soft, .talent-desc { color: var(--ui-soft); }
+.tone-gold, .talent-action { color: var(--ui-gold); }
+.tone-red { color: var(--ui-red); }
+.tone-jade { color: var(--ui-jade); }
+.tone-water { color: var(--ui-water); }
+.tone-violet { color: var(--ui-violet); }
+.font-ui { font-family: Inter, "Noto Serif TC", serif; font-variant-numeric: tabular-nums; }
+#app :is(input, textarea)::placeholder { color: #d8d1c5; opacity: 1; }
+#app input { min-width: 0; }
+
+header.ink-panel, .fixed > .ink-panel {
+  background: var(--xuan-paper);
+  box-shadow: 0 3px 18px #37281112;
+}
+.fixed > .ink-panel { border-radius: 14px; max-height: 90dvh; overflow: auto; }
+.ink-card, .run-panel, [data-fighter] {
+  border: 1px solid var(--border-ink);
   border-radius: 10px;
-  transition: all 0.18s ease;
 }
+.run-panel { background: #af792010; }
+.ink-card.is-locked { border-style: dashed; border-color: #908777; }
+.wuxing-badge-wood { color: var(--ui-jade); }
+.wuxing-badge-fire { color: var(--ui-red); }
+.wuxing-badge-water { color: var(--ui-water); }
+.wuxing-badge-earth, .wuxing-badge-metal { color: var(--ui-gold); }
 
-.btn-ink:hover:not(:disabled) {
-  background: #2F3732;
-  transform: translateY(-1px);
+#app button {
+  transition: border-color .15s, box-shadow .15s, color .15s;
+  cursor: pointer;
 }
-
-.btn-seal {
-  background: var(--seal-red);
-  color: #FFFDF9;
-  border: 1px solid var(--seal-red);
-  border-radius: 10px;
-  transition: all 0.18s ease;
+#app :is(.ink-btn, .gold-btn, .tab-active) {
+  border: 1px solid var(--border-ink);
+  border-radius: 8px;
 }
-
-.btn-seal:hover:not(:disabled) {
-  background: #9E2F23;
-  transform: translateY(-1px);
+#app .gold-btn {
+  background: #e8ba5e38;
+  border-color: var(--ui-edge);
+  color: var(--ui-gold);
+  font-weight: 700;
 }
-
-.btn-celadon {
-  background: var(--celadon-light);
-  color: #233B32;
-  border: 1px solid rgba(90, 130, 115, 0.45);
-  border-radius: 10px;
-  transition: all 0.18s ease;
+#app button.tab-active, #app .btn-talent[aria-pressed="true"] {
+  border-color: var(--ui-edge);
+  box-shadow: inset 0 0 0 1px var(--ui-edge);
 }
-
-.btn-celadon:hover:not(:disabled) {
-  background: #D3E2DA;
+@media (hover: hover) {
+  #app button:enabled:hover {
+    border-color: var(--ui-hover);
+    box-shadow: inset 0 0 0 1px var(--ui-hover), var(--ui-shadow);
+  }
+  #app button:is(.tab-active, [aria-pressed="true"]):enabled:hover {
+    box-shadow: inset 0 0 0 2px var(--ui-hover), var(--ui-shadow);
+  }
 }
-
-.btn-xuan {
-  background: rgba(255, 253, 248, 0.85);
-  color: var(--ink-deep);
-  border: 1px solid rgba(31, 36, 33, 0.2);
-  border-radius: 10px;
-  transition: all 0.18s ease;
+#app button:enabled:active { box-shadow: inset 0 0 0 2px var(--ui-hover); }
+#app :is(button,input,textarea):focus-visible {
+  outline: 2px solid var(--ui-hover);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--xuan-paper);
 }
-
-.btn-xuan:hover:not(:disabled) {
-  background: var(--xuan-paper-deep);
-  border-color: rgba(31, 36, 33, 0.36);
-}
-
-button:disabled {
-  opacity: 0.45;
+#app button:disabled {
   cursor: not-allowed;
-  transform: none !important;
+  border-style: dashed;
+  border-color: #918779;
+  color: var(--ui-soft);
+  background: #81766112;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #app button, #app .ink-fade { transition: none; animation: none; }
 }
 
 /* 自訂卷軸 */
@@ -155,37 +194,6 @@ button:disabled {
   animation: inkFadeIn 0.28s ease-out;
 }
 
-/* 創角頁的深色天賦卡與淺金選取卡各自使用對應字色。 */
-.creation-screen .talent-name { color: #f6efe2; }
-.creation-screen .talent-desc { color: #e6ded0; }
-.creation-screen .talent-action { color: #ffdf9e; }
-.creation-screen [aria-pressed="true"] .talent-name { color: #352809; }
-.creation-screen [aria-pressed="true"] .talent-desc { color: #55462e; }
-.creation-screen [aria-pressed="true"] .talent-action { color: #714608; }
-
-.creation-screen button {
-  transition: border-color .15s, box-shadow .15s, color .15s;
-}
-.creation-screen button.tab-active,
-.creation-screen .btn-talent[aria-pressed="true"] {
-  border-color: #946320;
-  box-shadow: inset 0 0 0 1px #946320;
-}
-@media (hover: hover) {
-  .creation-screen button:enabled:hover {
-    border-color: #805216;
-    box-shadow: inset 0 0 0 1px #805216, 0 2px 7px #633e1829;
-  }
-  .creation-screen .btn-talent[aria-pressed="false"]:hover {
-    border-color: #e0b267;
-    box-shadow: inset 0 0 0 1px #e0b267;
-  }
-}
-.creation-screen button:focus-visible {
-  outline: 2px solid #805216;
-  outline-offset: 3px;
-}
-
 /* 戰鬥面板 */
 .combat-hp {
   height: .625rem;
@@ -207,3 +215,75 @@ button:disabled {
     100% { transform: translateX(0); }
   }
 }
+
+/* 原畫圖集 */
+.art { display:block; flex:none; background-repeat:no-repeat; }
+.portrait,.seal-art {
+  width:56px; aspect-ratio:1; border-radius:50%;
+  box-shadow:0 0 0 1px #946320,0 2px 7px #44321926;
+}
+.btn-race .portrait {float:left;margin:0 12px 4px 0}
+header .portrait {width:40px}
+.bangle {width:64px;aspect-ratio:242/350;mix-blend-mode:multiply}
+.btn-sect .bangle {margin:0 auto 10px}
+.ink-card .bangle {width:32px;margin-right:8px}
+.btn-select-map .map-tile {width:100%;height:clamp(58px,7vw,95px);border-radius:5px;margin-bottom:8px}
+.ink-card .seal-art + span {flex:1}
+.run-panel .seal-art {float:left;margin:4px 14px 5px 0}
+.seal-art:not(.landscape-seal) {box-shadow:none;mix-blend-mode:multiply}
+.duel {
+  --light:#fff1c4; --radius:clamp(62px,9vw,104px);
+  position:relative; isolation:isolate; overflow:hidden;
+  height:clamp(144px,16vw,210px); border:2px solid #b99559;
+  border-radius:14px; background:#453729;
+}
+.scenery {position:absolute;inset:0;filter:saturate(.85) brightness(.82)}
+.haze {filter:blur(14px) brightness(.7);transform:scale(1.12)}
+.vista {height:100%;aspect-ratio:var(--aspect);margin:auto;mask-image:linear-gradient(90deg,transparent,#000 18% 82%,transparent)}
+.duel:before {content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#23170b73,transparent 46%,#23170b73);box-shadow:inset 0 0 24px #261a1166}
+.hero-token,.enemy-token {position:absolute;top:50%;left:79%;translate:-50% -50%;z-index:2}
+.enemy-token {left:21%}
+.duel .art:not(.scenery) {width:var(--radius);mix-blend-mode:normal;box-shadow:0 0 0 2px #e7ce96,0 0 0 5px #533610aa,0 8px 20px #241a13aa}
+.hero-token:before,.hero-token:after {content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid #fff1c494}
+.hero-token:after {border:3px solid transparent;border-top-color:var(--light);border-bottom-color:var(--light);inset:-12px}
+.duel[data-element="wood"] {--light:#91ffac}
+.duel[data-element="fire"] {--light:#ff8955}
+.duel[data-element="earth"] {--light:#ffca6d}
+.duel[data-element="metal"] {--light:#fff8aa}
+.duel[data-element="water"] {--light:#72eaff}
+.cast {position:absolute;inset:0;z-index:3;pointer-events:none;color:var(--light)}
+.cast strong {position:absolute;left:50%;top:14%;translate:-50%;white-space:nowrap;font-size:clamp(13px,2vw,20px);text-shadow:0 1px 3px black;background:linear-gradient(90deg,transparent,#171710d9 18% 82%,transparent);padding:4px 1.6em}
+.cast:before,.cast:after,.cast i {position:absolute;left:79%;top:50%;content:"";translate:-50% -50%;border-radius:50%;box-shadow:0 0 12px currentColor}
+.cast:before {width:var(--radius);aspect-ratio:1;border:3px double currentColor}
+.cast:after {width:calc(var(--radius) * 1.18);aspect-ratio:1;border:2px solid currentColor;background:radial-gradient(transparent 45%,currentColor)}
+.cast i {height:5px;width:14px;background:currentColor;rotate:var(--angle)}
+[data-cast=strike] .cast :is(i),[data-cast=strike] .cast:after {left:21%}
+[data-cast=strike] .cast:before {height:7px;width:16%;background:linear-gradient(90deg,white,currentColor,transparent);border:none}
+[data-element=wood] .cast i {border-radius:100% 0}
+[data-element=fire] .cast i {width:24px;border-radius:80% 10%}
+[data-element=earth] .cast i {border-radius:2px;height:11px}
+[data-element=metal] .cast i {height:2px;width:35px}
+[data-element=water] .cast i {width:8px;height:8px}
+[data-cast=ward] .cast:after {border-radius:50% 50% 48% 48% / 20% 20% 80% 80%;border-width:4px}
+.finisher {position:fixed;top:25%;left:5%;width:90%;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:no-preference) {
+  .hero-token .portrait,.btn-race.tab-active .portrait {animation:breathe 3.3s ease-in-out infinite}
+  .hero-token:after {animation:orbit 7s linear infinite}
+  [data-cast=strike] .hero-token {animation:lunge .48s ease-out}
+  .player-hurt .hero-token .portrait {animation:recoil .25s .44s, breathe 3.3s .7s infinite}
+  .enemy-hurt .enemy-token {animation:recoil .25s .28s}
+  .cast:before,.cast:after {animation:aura .65s ease-out both}
+  [data-cast=strike] .cast:before {animation:bolt .38s ease-in both}
+  [data-cast=strike] .cast:after {animation-delay:.24s}
+  .cast i {animation:sparks .48s .22s ease-out both}
+  [data-cast=restore] .cast i {animation-direction:reverse}
+  .cast,.finisher {animation:dissolve .8s both}
+}
+@keyframes breathe {50%{translate:0 -3px;scale:1.025}}
+@keyframes orbit {to{rotate:360deg}}
+@keyframes lunge {22%{transform:translateX(5%)}50%{transform:translateX(-32%) rotate(-7deg)}}
+@keyframes recoil {35%{transform:translateX(8%) rotate(6deg);filter:brightness(1.5)}70%{transform:translateX(-4%)}}
+@keyframes aura {0%{scale:.4;opacity:0}40%{opacity:1}100%{scale:1.4;opacity:0}}
+@keyframes bolt {0%{opacity:0}30%{opacity:1}90%{opacity:1}100%{left:21%;opacity:0}}
+@keyframes sparks {from{transform:translateX(8px);opacity:1}to{transform:translateX(var(--reach)) scale(.3);opacity:0}}
+@keyframes dissolve {80%{opacity:1}100%{opacity:0}}
