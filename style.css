@@ -1,0 +1,209 @@
+:root {
+  --xuan-paper: #F5F1E8;
+  --xuan-paper-deep: #EAE3D2;
+  --xuan-card: rgba(252, 250, 245, 0.92);
+  --ink-deep: #1F2421;
+  --ink-soft: #4A524D;
+  --ink-muted: #757E78;
+  --seal-red: #B83A2D;
+  --celadon: #5A8273;
+  --celadon-light: #E3ECE7;
+  --border-ink: rgba(31, 36, 33, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Noto Serif TC', 'Inter', serif;
+  color: var(--ink-deep);
+  background-color: var(--xuan-paper);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(90, 130, 115, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(184, 58, 45, 0.06) 0%, transparent 38%),
+    radial-gradient(circle at 52% 88%, rgba(74, 82, 77, 0.08) 0%, transparent 48%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(31, 36, 33, 0.015) 0px,
+      rgba(31, 36, 33, 0.015) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+  overflow-x: hidden;
+}
+
+.font-serif-tc {
+  font-family: 'Noto Serif TC', serif;
+}
+
+.xuan-card {
+  background: var(--xuan-card);
+  border: 1px solid var(--border-ink);
+  border-radius: 14px;
+  box-shadow:
+    0 6px 24px rgba(31, 36, 33, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.xuan-subcard {
+  background: rgba(245, 241, 232, 0.78);
+  border: 1px solid rgba(31, 36, 33, 0.12);
+  border-radius: 10px;
+}
+
+.seal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--seal-red);
+  color: var(--seal-red);
+  background: rgba(184, 58, 45, 0.07);
+  border-radius: 6px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.btn-ink {
+  background: var(--ink-deep);
+  color: #F8F5EE;
+  border: 1px solid var(--ink-deep);
+  border-radius: 10px;
+  transition: all 0.18s ease;
+}
+
+.btn-ink:hover:not(:disabled) {
+  background: #2F3732;
+  transform: translateY(-1px);
+}
+
+.btn-seal {
+  background: var(--seal-red);
+  color: #FFFDF9;
+  border: 1px solid var(--seal-red);
+  border-radius: 10px;
+  transition: all 0.18s ease;
+}
+
+.btn-seal:hover:not(:disabled) {
+  background: #9E2F23;
+  transform: translateY(-1px);
+}
+
+.btn-celadon {
+  background: var(--celadon-light);
+  color: #233B32;
+  border: 1px solid rgba(90, 130, 115, 0.45);
+  border-radius: 10px;
+  transition: all 0.18s ease;
+}
+
+.btn-celadon:hover:not(:disabled) {
+  background: #D3E2DA;
+}
+
+.btn-xuan {
+  background: rgba(255, 253, 248, 0.85);
+  color: var(--ink-deep);
+  border: 1px solid rgba(31, 36, 33, 0.2);
+  border-radius: 10px;
+  transition: all 0.18s ease;
+}
+
+.btn-xuan:hover:not(:disabled) {
+  background: var(--xuan-paper-deep);
+  border-color: rgba(31, 36, 33, 0.36);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* 自訂卷軸 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(234, 227, 210, 0.6);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(74, 82, 77, 0.32);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(74, 82, 77, 0.52);
+}
+
+@keyframes inkFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ink-fade {
+  animation: inkFadeIn 0.28s ease-out;
+}
+
+/* 創角頁的深色天賦卡與淺金選取卡各自使用對應字色。 */
+.creation-screen .talent-name { color: #f6efe2; }
+.creation-screen .talent-desc { color: #e6ded0; }
+.creation-screen .talent-action { color: #ffdf9e; }
+.creation-screen [aria-pressed="true"] .talent-name { color: #352809; }
+.creation-screen [aria-pressed="true"] .talent-desc { color: #55462e; }
+.creation-screen [aria-pressed="true"] .talent-action { color: #714608; }
+
+.creation-screen button {
+  transition: border-color .15s, box-shadow .15s, color .15s;
+}
+.creation-screen button.tab-active,
+.creation-screen .btn-talent[aria-pressed="true"] {
+  border-color: #946320;
+  box-shadow: inset 0 0 0 1px #946320;
+}
+@media (hover: hover) {
+  .creation-screen button:enabled:hover {
+    border-color: #805216;
+    box-shadow: inset 0 0 0 1px #805216, 0 2px 7px #633e1829;
+  }
+  .creation-screen .btn-talent[aria-pressed="false"]:hover {
+    border-color: #e0b267;
+    box-shadow: inset 0 0 0 1px #e0b267;
+  }
+}
+.creation-screen button:focus-visible {
+  outline: 2px solid #805216;
+  outline-offset: 3px;
+}
+
+/* 戰鬥面板 */
+.combat-hp {
+  height: .625rem;
+  overflow: hidden;
+  border: 1px solid #44403c;
+  border-radius: 999px;
+  background: #1c1917;
+}
+.combat-hp-fill { height: 100%; background: #10b981; transition: width .15s; }
+[data-fighter="enemy"] .combat-hp { height: .75rem; }
+[data-fighter="enemy"] .combat-hp-fill { background: #f43f5e; }
+.battle-menu { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .combat-hit { animation: combat-hit .24s ease-out; }
+  @keyframes combat-hit {
+    25% { transform: translateX(-4px); box-shadow: inset 0 0 18px #e0524655; }
+    60% { transform: translateX(3px); }
+    100% { transform: translateX(0); }
+  }
+}
